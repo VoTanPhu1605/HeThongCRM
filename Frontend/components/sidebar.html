@@ -1,0 +1,67 @@
+<aside class="sidebar">
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="/Frontend/pages/dashboard.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Xin Chào</span>
+                </a>
+            </li>
+            
+            <li class="nav-item has-submenu">
+                <a href="#" class="nav-link toggle-submenu" onclick="toggleSubmenu(event)">
+                    <i class="fas fa-cog"></i>
+                    <span>Quản Trị</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+            </li>
+            
+            <li class="nav-item has-submenu">
+                <a href="#" class="nav-link toggle-submenu" onclick="toggleSubmenu(event)">
+                    <i class="fas fa-users"></i>
+                    <span>Khách Hàng</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="/Frontend/pages/rental-management.html">Quản Lý Thuê Bao</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item has-submenu">
+                <a href="#" class="nav-link toggle-submenu" onclick="toggleSubmenu(event)">
+                    <i class="fas fa-tools"></i>
+                    <span>Báo Trị</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+            </li>
+            
+            <li class="nav-item">
+                <a href="/Frontend/pages/notifications.html" class="nav-link">
+                    <i class="fas fa-bell"></i>
+                    <span>Danh Sách Thông Báo</span>
+                </a>
+            </li>
+            
+            <li class="nav-item has-submenu">
+                <a href="#" class="nav-link toggle-submenu" onclick="toggleSubmenu(event)">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Báo Cáo Tổng Hợp</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>
+
+<script>
+function toggleSubmenu(event) {
+    event.preventDefault();
+    const submenu = event.target.closest('.has-submenu').querySelector('.submenu');
+    const arrow = event.target.closest('.nav-link').querySelector('.arrow');
+    
+    if (submenu) {
+        submenu.classList.toggle('active');
+        arrow.classList.toggle('rotated');
+    }
+}
+</script>

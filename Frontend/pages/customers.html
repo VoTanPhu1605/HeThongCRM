@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Khách Hàng - CRM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <div id="header-container"></div>
+    
+    <!-- MAIN LAYOUT -->
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div id="sidebar-container"></div>
+        
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <h1 class="page-title">Quản Lý Khách Hàng</h1>
+            
+            <!-- SEARCH FORM -->
+            <div class="card">
+                <div class="card-title">Tìm Kiếm Khách Hàng</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tên Khách Hàng</label>
+                        <input type="text" placeholder="Nhập tên khách hàng">
+                    </div>
+                    <div class="form-group">
+                        <label>Số Điện Thoại</label>
+                        <input type="text" placeholder="Nhập số điện thoại">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Loại Khách Hàng</label>
+                        <select>
+                            <option>-- Chọn --</option>
+                            <option>Cá Nhân</option>
+                            <option>Doanh Nghiệp</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng Thái</label>
+                        <select>
+                            <option>-- Chọn --</option>
+                            <option>Hoạt Động</option>
+                            <option>Không Hoạt Động</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i> Tìm Kiếm
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Làm Lại
+                    </button>
+                </div>
+            </div>
+            
+            <!-- ADD NEW -->
+            <div class="page-header" style="margin: 20px 0;">
+                <h3 style="color: #333;">Danh Sách Khách Hàng</h3>
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Thêm Mới
+                </button>
+            </div>
+            
+            <!-- TABLE -->
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tên Khách Hàng</th>
+                            <th>Số Điện Thoại</th>
+                            <th>Email</th>
+                            <th>Loại Khách Hàng</th>
+                            <th>Trạng Thái</th>
+                            <th>Ngày Tạo</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nguyễn Văn A</td>
+                            <td>0912345678</td>
+                            <td>nguyenvana@email.com</td>
+                            <td>Cá Nhân</td>
+                            <td><span style="color: green;">Hoạt Động</span></td>
+                            <td>01/03/2026</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-right: 5px;">
+                                    Sửa
+                                </button>
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                                    Xóa
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Công Ty XYZ</td>
+                            <td>0987654321</td>
+                            <td>info@xyz.vn</td>
+                            <td>Doanh Nghiệp</td>
+                            <td><span style="color: green;">Hoạt Động</span></td>
+                            <td>28/02/2026</td>
+                            <td>
+                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-right: 5px;">
+                                    Sửa
+                                </button>
+                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                                    Xóa
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load header and sidebar components
+        fetch('../components/header.html')
+            .then(response => response.text())
+            .then(html => document.getElementById('header-container').innerHTML = html);
+            
+        fetch('../components/sidebar.html')
+            .then(response => response.text())
+            .then(html => document.getElementById('sidebar-container').innerHTML = html);
+    </script>
+</body>
+</html>
